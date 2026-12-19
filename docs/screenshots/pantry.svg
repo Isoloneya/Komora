@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" fill="none">
+  <rect width="760" height="440" rx="20" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <rect width="190" height="440" rx="20" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="30" height="30" rx="8" fill="#059669"/>
+  <text x="34" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">K</text>
+  <text x="64" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#047857">Komora</text>
+  <rect x="20" y="80" width="150" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Квартира на Подолі ▾</text>
+  <text x="30" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">🛒 Списки покупок</text>
+  <rect x="16" y="164" width="158" height="36" rx="8" fill="#ECFDF5"/>
+  <text x="30" y="187" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#047857">📦 Комора</text>
+  <text x="30" y="225" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">👥 Учасники</text>
+
+  <text x="220" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Комора: запаси та строки</text>
+  <text x="220" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Підсвічування строків придатності та автоматичне поповнення при мінімумі</text>
+
+  <!-- Expired -->
+  <rect x="220" y="92" width="512" height="74" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="240" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Кефір 2.5%</text>
+  <rect x="342" y="104" width="136" height="22" rx="11" fill="#FEE2E2"/>
+  <text x="354" y="119" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#991B1B">Прострочено вчора</text>
+  <text x="240" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Мінімум: 1 шт · Штрихкод: 4820024700016</text>
+  <text x="660" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">1 шт</text>
+
+  <!-- Expiring soon -->
+  <rect x="220" y="180" width="512" height="74" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="240" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Молоко Селянське</text>
+  <rect x="400" y="192" width="124" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="412" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#92400E">Залишилось 2 дн.</text>
+  <rect x="532" y="192" width="106" height="22" rx="11" fill="#FFEDD5"/>
+  <text x="542" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#9A3412">Мін. запас</text>
+  <text x="240" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Мінімум: 1 л · Автоматично додано у список</text>
+  <text x="660" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">0.5 л</text>
+
+  <!-- Fresh -->
+  <rect x="220" y="268" width="512" height="74" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="240" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Гречка ядриця</text>
+  <rect x="372" y="280" width="106" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="384" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#475569">До 2027-06-01</text>
+  <text x="240" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Мінімум: 0.5 кг</text>
+  <text x="660" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">1.5 кг</text>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "name": "komora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Komora — спільні списки покупок і облік домашніх продуктових запасів",
+  "workspaces": [
+    "packages/shared",
+    "apps/web",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "web": "npm run dev --workspace=@komora/web",
+    "mobile": "npm run start --workspace=@komora/mobile",
+    "build": "npm run build --workspace=@komora/shared && npm run build --workspace=@komora/web",
+    "build:shared": "npm run build --workspace=@komora/shared",
+    "build:web": "npm run build --workspace=@komora/web",
+    "test": "npm run test --workspace=@komora/shared",
+    "typecheck": "npm run typecheck --workspace=@komora/shared && npm run typecheck --workspace=@komora/web && npm run typecheck --workspace=@komora/mobile"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+
+# Expo / React Native
+apps/mobile/.expo/
+apps/mobile/dist/
+apps/mobile/web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Shared build output
+packages/shared/dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+apps/web/.env
+apps/web/.env.local
+apps/mobile/.env
+apps/mobile/.env.local
+supabase/.env
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

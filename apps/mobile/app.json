@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Komora",
+    "slug": "komora",
+    "version": "1.0.0",
+    "scheme": "komora",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.komora.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Камера використовується для сканування штрихкодів продуктів у комору."
+      }
+    },
+    "android": {
+      "package": "app.komora.mobile",
+      "permissions": ["CAMERA"]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Дозвольте Komora доступ до камери для сканування штрихкодів."
+        }
+      ]
+    ]
+  }
+}

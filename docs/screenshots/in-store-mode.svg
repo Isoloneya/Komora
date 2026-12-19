@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="540" viewBox="0 0 380 540" fill="none">
+  <rect width="380" height="540" rx="28" fill="#0F172A"/>
+  <rect x="14" y="14" width="352" height="512" rx="20" fill="#F8FAFC"/>
+  <rect x="14" y="14" width="352" height="56" rx="20" fill="#FFFFFF"/>
+  <text x="34" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">← У магазині · Тижнева закупка</text>
+  <text x="34" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">МОЛОЧНЕ (2)</text>
+  <rect x="28" y="106" width="324" height="62" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <rect x="44" y="122" width="28" height="28" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="86" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A">Молоко 2.5%</text>
+  <text x="86" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">2 л</text>
+  <rect x="28" y="178" width="324" height="62" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <rect x="44" y="194" width="28" height="28" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="86" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A">Йогурт грецький</text>
+  <text x="86" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">3 шт</text>
+  <text x="34" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">ОВОЧІ ТА ФРУКТИ (1)</text>
+  <rect x="28" y="278" width="324" height="62" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <rect x="44" y="294" width="28" height="28" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="86" y="307" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A">Томати чері</text>
+  <text x="86" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">0.5 кг</text>
+  <text x="34" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#94A3B8">КУПЛЕНО (1)</text>
+  <rect x="28" y="378" width="324" height="62" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="44" y="394" width="28" height="28" rx="8" fill="#059669"/>
+  <text x="52" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">✓</text>
+  <text x="86" y="407" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#94A3B8" text-decoration="line-through">Хліб цільнозерновий</text>
+  <text x="86" y="426" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94A3B8">1 шт</text>
+  <rect x="14" y="466" width="352" height="60" rx="16" fill="#FFFFFF"/>
+  <text x="56" y="502" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#059669">🛒 Списки</text>
+  <text x="164" y="502" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">📦 Комора</text>
+  <text x="278" y="502" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">🏠 Дім</text>
+</svg>

@@ -1,14 +1,8 @@
 import { z } from 'zod';
 
-/**
- * Фіксований перелік одиниць виміру (AC-04, AC-05)
- */
 export const UNITS = ['шт', 'кг', 'г', 'л', 'мл', 'пачка'] as const;
 export type Unit = (typeof UNITS)[number];
 
-/**
- * Категорії товарів у списку покупок (AC-03)
- */
 export const CATEGORIES = [
   'Овочі та фрукти',
   'Молочне',
@@ -21,9 +15,6 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/**
- * Ролі учасників домогосподарства (AC-04, AC-12)
- */
 export const ROLES = ['owner', 'member'] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -36,7 +27,6 @@ const isDateOnOrAfter2000 = (val: string): boolean => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
   const parsed = new Date(`${val}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return false;
-  // Перевірка, що дата не «перетекла» (наприклад, 2024-02-31)
   if (parsed.toISOString().slice(0, 10) !== val) return false;
   return val >= '2000-01-01';
 };
@@ -83,9 +73,6 @@ export const barcodeSchema = z
   ])
   .transform((v) => (v && v.length > 0 ? v : null));
 
-/**
- * Схеми форм (AC-03, AC-05)
- */
 export const householdSchema = z.object({
   name: nameSchema,
 });
@@ -101,9 +88,6 @@ export const listItemSchema = z.object({
   category: categorySchema,
 });
 
-/**
- * Швидке додавання товару в списку (Enter без заповнення всіх полів, AC-05)
- */
 export const quickAddListItemSchema = z.object({
   name: nameSchema,
   quantity: positiveQuantitySchema.optional().default(1),
@@ -146,9 +130,6 @@ export const resetPasswordSchema = z.object({
   email: z.string().trim().email('Введіть коректну електронну пошту'),
 });
 
-/**
- * Типи сутностей бази даних (AC-04)
- */
 export interface Household {
   id: string;
   name: string;

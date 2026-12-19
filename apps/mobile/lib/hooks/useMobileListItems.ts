@@ -64,7 +64,6 @@ export function useMobileListItems(listId: string) {
     queue.getAll().then((all) => setPendingCount(all.length));
   }, [load, queue]);
 
-  // Realtime підписка за list_id (AC-02, AC-06, AC-07)
   useEffect(() => {
     if (!isSupabaseConfigured || !listId) return;
 

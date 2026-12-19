@@ -5,9 +5,6 @@ import { useHouseholdContext } from '../../lib/householdContext';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { useThemeColors } from '../../lib/theme';
 
-/**
- * Нижня навігація Mobile: «Списки», «Комора», «Дім» (AC-03)
- */
 export default function TabsLayout() {
   const router = useRouter();
   const colors = useThemeColors();

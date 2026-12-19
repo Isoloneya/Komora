@@ -59,7 +59,6 @@ export default function PantryPage() {
       setName(result.name);
       setLookupHint(`Знайдено в Open Food Facts: «${result.name}» (можна відредагувати).`);
     } else {
-      // Штрихкод не знайдено: форма залишається порожньою для ручного введення (AC-13)
       setLookupHint('Штрихкод не знайдено в базі — введіть назву вручну.');
     }
   };
@@ -116,7 +115,6 @@ export default function PantryPage() {
         </p>
       </div>
 
-      {/* Форма додавання запасу в комору (AC-03, AC-05, AC-06) */}
       <form
         onSubmit={handleSubmit}
         className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -161,7 +159,7 @@ export default function PantryPage() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Молоко 2.5%"
+              placeholder="Назва продукту"
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
             />
             {fieldErrors.name && (

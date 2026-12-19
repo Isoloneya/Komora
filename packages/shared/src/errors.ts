@@ -1,6 +1,3 @@
-/**
- * Зіставлення помилок Supabase SDK та мережі з повідомленнями українською (AC-06, AC-13)
- */
 export interface SupabaseLikeError {
   message?: string;
   code?: string;
@@ -31,7 +28,6 @@ export function mapSupabaseError(error: unknown): string {
     return 'Пароль занадто короткий. Мінімум 6 символів.';
   }
 
-  // PostgreSQL / RLS / RPC error codes
   if (code === '42501' || msg.includes('row-level security') || msg.includes('permission denied')) {
     return 'Недостатньо прав для виконання цієї дії.';
   }
@@ -48,7 +44,6 @@ export function mapSupabaseError(error: unknown): string {
     return 'Запис не знайдено або доступ заборонено.';
   }
 
-  // Custom RPC exceptions
   if (msg.includes('invite_invalid') || msg.includes('invite_expired')) {
     return 'Запрошення недійсне або його строк дії закінчився.';
   }

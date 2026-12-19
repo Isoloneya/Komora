@@ -47,7 +47,6 @@ export function usePantry(householdId: string) {
     void load();
   }, [load]);
 
-  // Realtime підписка на зміни комори (AC-02, AC-14)
   useEffect(() => {
     if (!isSupabaseConfigured || !householdId) return;
     const supabase = getSupabaseClient();

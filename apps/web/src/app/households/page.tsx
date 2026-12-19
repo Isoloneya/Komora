@@ -97,7 +97,6 @@ function HouseholdsContent() {
           </div>
         </div>
 
-        {/* Форма створення домогосподарства */}
         <form
           onSubmit={handleCreate}
           className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -112,7 +111,7 @@ function HouseholdsContent() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Наприклад: Квартира на Подолі"
+                placeholder="Назва домогосподарства"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
               />
               {fieldError && <p className="mt-1 text-xs text-red-600">{fieldError}</p>}

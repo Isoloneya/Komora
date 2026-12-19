@@ -12,7 +12,7 @@
 ## Технологічний стек
 
 - **Мова:** TypeScript
-- **Web:** Next.js 15 (App Router), React 19, Tailwind CSS
+- **Web:** Next.js 14 (App Router), React 18, Tailwind CSS
 - **Mobile:** React Native, Expo (Expo Router, `expo-camera`, `expo-notifications`)
 - **Backend:** Supabase (PostgreSQL, Auth, Realtime, Edge Functions)
 - **Валідація та тести:** Zod, Vitest
@@ -174,8 +174,11 @@ erDiagram
 
 ---
 
-## Розгортання
+## Розгортання (Hobby / Free)
 
-- **Web:** Vercel (`Root Directory: apps/web`, команда збірки з монорепозиторію `npm run build --workspace=@komora/shared && npm run build --workspace=@komora/web`).
-- **Backend:** Supabase (`supabase db push`, деплой Edge Function `supabase functions deploy check-expiring-items`, у налаштуваннях Realtime увімкнені `list_items` та `pantry_items`).
-- **Mobile:** Expo EAS Build (`eas build --platform all` у `apps/mobile`).
+Усі компоненти проєкту розраховані на безкоштовні тарифні плани:
+
+- **Web (Vercel Hobby — Free):** підключіть репозиторій у Vercel (конфігурація вже в `vercel.json`), додайте змінні `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_APP_URL`.
+- **Backend (Supabase Free):** застосуйте міграції (`supabase db push`), задеплойте Edge Function (`supabase functions deploy check-expiring-items`) та задайте секрет `SUPABASE_SERVICE_ROLE_KEY` через `supabase secrets set`. Таблиці `list_items` і `pantry_items` автоматично додаються до публікації Realtime у міграції.
+- **Mobile (Expo EAS — Free):** збірка виконується на безкоштовному плані (`eas build --platform all` у `apps/mobile`), push-сповіщення працюють через безкоштовний Expo Push API.
+- **Штрихкоди (Open Food Facts — Free):** відкритий API без ключів і платної підписки, з обмеженням частоти запитів на клієнті.

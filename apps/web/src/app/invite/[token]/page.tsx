@@ -84,7 +84,6 @@ export default function InviteAcceptPage() {
             <p className="mt-1 text-sm text-slate-500">Переходимо до списків покупок...</p>
           </>
         ) : (
-          /* Недійсне запрошення: сторінка з поясненням (AC-13) */
           <>
             <AlertCircle className="mx-auto mb-3 h-10 w-10 text-red-500" />
             <h1 className="text-xl font-bold text-slate-900">Недійсне запрошення</h1>

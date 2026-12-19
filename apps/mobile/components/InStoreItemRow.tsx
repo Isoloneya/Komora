@@ -8,10 +8,6 @@ interface InStoreItemRowProps {
   onToggle: (item: ListItem) => void;
 }
 
-/**
- * Великий елемент відмітки для режиму «у магазині» (AC-03).
- * Підтримує темну тему та системне масштабування шрифтів (allowFontScaling).
- */
 export function InStoreItemRow({ item, onToggle }: InStoreItemRowProps) {
   const colors = useThemeColors();
 

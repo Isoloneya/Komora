@@ -19,9 +19,6 @@ import { useHouseholdContext } from '../lib/householdContext';
 import { useMobilePantry } from '../lib/hooks/useMobilePantry';
 import { useThemeColors } from '../lib/theme';
 
-/**
- * Сканер штрихкоду з пошуком у Open Food Facts та ручним резервом (AC-01, AC-06, AC-11, AC-13)
- */
 export default function ScannerScreen() {
   const router = useRouter();
   const colors = useThemeColors();
@@ -53,7 +50,7 @@ export default function ScannerScreen() {
     } else if (lookup.rateLimited) {
       setHint('Забагато запитів. Введіть назву вручну.');
     } else {
-      // Штрихкод не знайдено: форма відкривається порожньою для ручного введення (AC-13)
+
       setName('');
       setHint('Продукт не знайдено в базі — введіть назву вручну.');
     }

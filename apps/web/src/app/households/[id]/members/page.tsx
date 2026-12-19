@@ -83,7 +83,6 @@ export default function MembersPage() {
         </div>
       )}
 
-      {/* Список учасників */}
       <section className="mb-8">
         <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
           <Users className="h-4 w-4" />
@@ -125,7 +124,6 @@ export default function MembersPage() {
                       {member.role === 'owner' ? 'Власник' : 'Учасник'}
                     </span>
 
-                    {/* Видалення учасників доступне лише owner (AC-12) */}
                     {isOwner && !isSelf && (
                       <button
                         type="button"
@@ -145,7 +143,6 @@ export default function MembersPage() {
         )}
       </section>
 
-      {/* Активні запрошення (лише для owner, AC-12) */}
       {isOwner && (
         <section>
           <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">

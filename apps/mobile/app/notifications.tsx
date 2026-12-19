@@ -5,9 +5,6 @@ import { useHouseholdContext } from '../lib/householdContext';
 import { supabase } from '../lib/supabase';
 import { useThemeColors } from '../lib/theme';
 
-/**
- * Екран налаштувань push-сповіщень про товари, строк яких спливає за 3 дні (AC-01, AC-03)
- */
 export default function NotificationsScreen() {
   const colors = useThemeColors();
   const { user } = useHouseholdContext();

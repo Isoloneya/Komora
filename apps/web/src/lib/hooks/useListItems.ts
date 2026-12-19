@@ -86,7 +86,6 @@ export function useListItems(listId: string) {
     void load();
   }, [load]);
 
-  // Синхронізація офлайн-черги при відновленні мережі (AC-13)
   useEffect(() => {
     if (!offlineQueue) return;
     offlineQueue.getAll().then((all) => setPendingOfflineCount(all.length));
@@ -98,7 +97,6 @@ export function useListItems(listId: string) {
     return () => window.removeEventListener('online', handleOnline);
   }, [offlineQueue, flushOfflineQueue]);
 
-  // Підписка на зміни в реальному часі (Realtime за list_id, AC-02, AC-06, AC-07)
   useEffect(() => {
     if (!isSupabaseConfigured || !listId) return;
     const supabase = getSupabaseClient();
@@ -178,7 +176,6 @@ export function useListItems(listId: string) {
     [listId, offlineQueue]
   );
 
-  // Оптимістичне оновлення стану товару з відкатом при помилці (AC-02, AC-13)
   const toggleItem = useCallback(
     async (item: ListItem): Promise<void> => {
       setError(null);
@@ -214,7 +211,6 @@ export function useListItems(listId: string) {
         .eq('id', item.id);
 
       if (updateError) {
-        // Відкат оптимістичного стану + перезавантаження актуального списку (AC-02, AC-06)
         setItems(previousItems);
         setError(mapSupabaseError(updateError));
         await load();
@@ -241,7 +237,6 @@ export function useListItems(listId: string) {
     [items]
   );
 
-  // Перенесення в комору однією транзакцією через RPC (AC-04, AC-06)
   const moveToPantry = useCallback(
     async (itemId: string, expiresOn: string | null): Promise<string | null> => {
       const supabase = getSupabaseClient();

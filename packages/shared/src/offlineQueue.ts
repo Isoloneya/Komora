@@ -1,7 +1,3 @@
-/**
- * Черга офлайн-змін (AC-13):
- * зберігає мутації при відсутності мережі та надсилає їх після відновлення зʼєднання.
- */
 export interface QueuedMutation<TPayload = unknown> {
   id: string;
   type: string;
@@ -60,7 +56,6 @@ export class OfflineMutationQueue {
         await executor(item);
         processed += 1;
       } catch {
-        // Зупиняємося на першій мережевій помилці, зберігаючи порядок решти операцій
         remaining.push(...queue.slice(i));
         break;
       }

@@ -14,7 +14,6 @@
   <text x="220" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Комора: запаси та строки</text>
   <text x="220" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Підсвічування строків придатності та автоматичне поповнення при мінімумі</text>
 
-  <!-- Expired -->
   <rect x="220" y="92" width="512" height="74" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
   <text x="240" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Кефір 2.5%</text>
   <rect x="342" y="104" width="136" height="22" rx="11" fill="#FEE2E2"/>
@@ -22,7 +21,6 @@
   <text x="240" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Мінімум: 1 шт · Штрихкод: 4820024700016</text>
   <text x="660" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">1 шт</text>
 
-  <!-- Expiring soon -->
   <rect x="220" y="180" width="512" height="74" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
   <text x="240" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Молоко Селянське</text>
   <rect x="400" y="192" width="124" height="22" rx="11" fill="#FEF3C7"/>
@@ -32,7 +30,6 @@
   <text x="240" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Мінімум: 1 л · Автоматично додано у список</text>
   <text x="660" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">0.5 л</text>
 
-  <!-- Fresh -->
   <rect x="220" y="268" width="512" height="74" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
   <text x="240" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Гречка ядриця</text>
   <rect x="372" y="280" width="106" height="22" rx="11" fill="#F1F5F9"/>

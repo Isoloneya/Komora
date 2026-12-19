@@ -1,8 +1,3 @@
--- ============================================================================
--- Komora — Row Level Security (AC-11, AC-12) та Realtime (AC-02, AC-14)
--- ============================================================================
-
--- Допоміжні функції перевірки ролей (SECURITY DEFINER запобігає рекурсії RLS)
 CREATE OR REPLACE FUNCTION public.is_household_member(p_household_id UUID)
 RETURNS BOOLEAN
 LANGUAGE sql
@@ -34,7 +29,6 @@ AS $$
   );
 $$;
 
--- Увімкнення RLS на всіх таблицях (AC-11)
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.households ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.household_members ENABLE ROW LEVEL SECURITY;
@@ -44,7 +38,6 @@ ALTER TABLE public.list_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pantry_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.push_tokens ENABLE ROW LEVEL SECURITY;
 
--- PROFILES: користувач бачить свій профіль і профілі співмешканців
 CREATE POLICY "profiles_select_own_or_co_members"
   ON public.profiles FOR SELECT
   USING (
@@ -62,7 +55,6 @@ CREATE POLICY "profiles_update_own"
   USING (id = auth.uid())
   WITH CHECK (id = auth.uid());
 
--- HOUSEHOLDS
 CREATE POLICY "households_select_member"
   ON public.households FOR SELECT
   USING (public.is_household_member(id));
@@ -80,7 +72,6 @@ CREATE POLICY "households_delete_owner"
   ON public.households FOR DELETE
   USING (public.is_household_owner(id));
 
--- HOUSEHOLD_MEMBERS (видалення учасників — лише owner, AC-12)
 CREATE POLICY "household_members_select_member"
   ON public.household_members FOR SELECT
   USING (public.is_household_member(household_id));
@@ -89,7 +80,6 @@ CREATE POLICY "household_members_delete_owner"
   ON public.household_members FOR DELETE
   USING (public.is_household_owner(household_id) AND user_id <> auth.uid());
 
--- INVITES (запрошення учасників — лише owner, AC-12)
 CREATE POLICY "invites_select_owner"
   ON public.invites FOR SELECT
   USING (public.is_household_owner(household_id));
@@ -102,7 +92,6 @@ CREATE POLICY "invites_delete_owner"
   ON public.invites FOR DELETE
   USING (public.is_household_owner(household_id));
 
--- LISTS (перегляд і створення — owner/member; видалення списків — лише owner, AC-12)
 CREATE POLICY "lists_select_member"
   ON public.lists FOR SELECT
   USING (public.is_household_member(household_id));
@@ -120,7 +109,6 @@ CREATE POLICY "lists_delete_owner"
   ON public.lists FOR DELETE
   USING (public.is_household_owner(household_id));
 
--- LIST_ITEMS (додавання, відмітка, редагування — owner і member, AC-12)
 CREATE POLICY "list_items_select_member"
   ON public.list_items FOR SELECT
   USING (
@@ -163,7 +151,6 @@ CREATE POLICY "list_items_delete_member"
     )
   );
 
--- PANTRY_ITEMS (перегляд, додавання, оновлення, видалення — owner і member, AC-12)
 CREATE POLICY "pantry_items_select_member"
   ON public.pantry_items FOR SELECT
   USING (public.is_household_member(household_id));
@@ -181,15 +168,11 @@ CREATE POLICY "pantry_items_delete_member"
   ON public.pantry_items FOR DELETE
   USING (public.is_household_member(household_id));
 
--- PUSH_TOKENS: кожен користувач керує лише своїми токенами
 CREATE POLICY "push_tokens_own"
   ON public.push_tokens FOR ALL
   USING (user_id = auth.uid())
   WITH CHECK (user_id = auth.uid());
 
--- ============================================================================
--- Realtime: вмикаємо таблиці list_items та pantry_items (AC-14)
--- ============================================================================
 ALTER TABLE public.list_items REPLICA IDENTITY FULL;
 ALTER TABLE public.pantry_items REPLICA IDENTITY FULL;
 

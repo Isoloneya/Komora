@@ -42,9 +42,6 @@ const darkColors: ThemeColors = {
   warningSoft: '#451a03',
 };
 
-/**
- * Підтримка світлої та темної теми (AC-03)
- */
 export function useThemeColors(): ThemeColors {
   const scheme = useColorScheme();
   return scheme === 'dark' ? darkColors : lightColors;

@@ -14,10 +14,6 @@ import { InStoreItemRow } from '../../components/InStoreItemRow';
 import { useMobileListItems } from '../../lib/hooks/useMobileListItems';
 import { useThemeColors } from '../../lib/theme';
 
-/**
- * Режим «у магазині» з великими елементами відмітки, групуванням за категоріями
- * та миттєвою синхронізацією через Realtime (AC-02, AC-03).
- */
 export default function InStoreListScreen() {
   const { listId } = useLocalSearchParams<{ listId: string }>();
   const colors = useThemeColors();

@@ -15,9 +15,6 @@ function parseIsoDate(isoDate: string): Date | null {
   return parsed;
 }
 
-/**
- * Повертає кількість днів до закінчення строку придатності (відʼємне — прострочено)
- */
 export function getDaysUntilExpiry(
   expiresOn: string | null | undefined,
   referenceDate: Date = new Date()
@@ -30,13 +27,6 @@ export function getDaysUntilExpiry(
   return Math.round(diffMs / (24 * 60 * 60 * 1000));
 }
 
-/**
- * Визначає статус строку придатності (AC-01, AC-03)
- * - expired: строк минув (< 0 днів)
- * - expiring_soon: спливає протягом thresholdDays (за замовчуванням 3 дні)
- * - fresh: більше thresholdDays
- * - none: дата не вказана
- */
 export function getExpiryStatus(
   expiresOn: string | null | undefined,
   referenceDate: Date = new Date(),
@@ -49,9 +39,6 @@ export function getExpiryStatus(
   return 'fresh';
 }
 
-/**
- * Знаходить товари, строк яких спливає протягом thresholdDays днів (включно з сьогодні)
- */
 export function findExpiringItems<T extends Pick<PantryItem, 'expires_on'>>(
   items: readonly T[],
   referenceDate: Date = new Date(),
@@ -62,9 +49,6 @@ export function findExpiringItems<T extends Pick<PantryItem, 'expires_on'>>(
   );
 }
 
-/**
- * Знаходить уже прострочені товари
- */
 export function findExpiredItems<T extends Pick<PantryItem, 'expires_on'>>(
   items: readonly T[],
   referenceDate: Date = new Date()
@@ -72,9 +56,6 @@ export function findExpiredItems<T extends Pick<PantryItem, 'expires_on'>>(
   return items.filter((item) => getExpiryStatus(item.expires_on, referenceDate) === 'expired');
 }
 
-/**
- * Сортує товари комори за строком придатності: спочатку прострочені та найближчі, без дати — внизу
- */
 export function sortByExpiry<T extends Pick<PantryItem, 'expires_on' | 'name'>>(
   items: readonly T[]
 ): T[] {
@@ -87,9 +68,6 @@ export function sortByExpiry<T extends Pick<PantryItem, 'expires_on' | 'name'>>(
   });
 }
 
-/**
- * Людинозрозумілий підпис строку придатності українською
- */
 export function formatExpiryLabel(
   expiresOn: string | null | undefined,
   referenceDate: Date = new Date()

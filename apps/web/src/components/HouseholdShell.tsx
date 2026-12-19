@@ -47,7 +47,6 @@ export function HouseholdShell({ householdId, children }: HouseholdShellProps) {
     }
   }, [authLoading, isConfigured, user, router]);
 
-  // Доступ до чужого домогосподарства -> перенаправлення на список (AC-13)
   useEffect(() => {
     if (!authLoading && !hhLoading && isConfigured && user) {
       const hasAccess = households.some((h) => h.id === householdId);
@@ -105,7 +104,6 @@ export function HouseholdShell({ householdId, children }: HouseholdShellProps) {
           </button>
         </div>
 
-        {/* Перемикач домогосподарства (AC-03) */}
         <div className="mb-6">
           <label
             htmlFor="household-switcher"
@@ -184,12 +182,10 @@ export function HouseholdShell({ householdId, children }: HouseholdShellProps) {
 
   return (
     <div className="flex min-h-screen bg-slate-50">
-      {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white md:block">
         {sidebarContent}
       </aside>
 
-      {/* Mobile drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div
@@ -203,7 +199,6 @@ export function HouseholdShell({ householdId, children }: HouseholdShellProps) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Mobile header */}
         <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
           <button
             type="button"

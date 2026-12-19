@@ -47,7 +47,6 @@ export default function ListDetailPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [moveTarget, setMoveTarget] = useState<ListItem | null>(null);
 
-  // Групування за категоріями для некуплених, куплені — внизу і закреслені (AC-03)
   const { groupedActive, checkedItems } = useMemo(() => {
     const active = items.filter((i) => !i.checked);
     const checked = items.filter((i) => i.checked);
@@ -70,7 +69,6 @@ export default function ListDetailPage() {
     e.preventDefault();
     setFieldErrors({});
 
-    // Швидке додавання підтримує Enter і не вимагає заповнення всіх полів (AC-05)
     const parsed = showDetails
       ? listItemSchema.safeParse({ name, quantity, unit, category })
       : quickAddListItemSchema.safeParse({
@@ -117,7 +115,6 @@ export default function ListDetailPage() {
         )}
       </div>
 
-      {/* Форма швидкого та детального додавання товару (AC-03, AC-05) */}
       <form
         onSubmit={handleSubmit}
         className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -222,7 +219,6 @@ export default function ListDetailPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          {/* Некуплені товари, згруповані за категоріями */}
           {groupedActive.map(([cat, catItems]) => (
             <section key={cat}>
               <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -259,7 +255,6 @@ export default function ListDetailPage() {
             </section>
           ))}
 
-          {/* Куплені товари — опускаються вниз і закреслюються (AC-03) */}
           {checkedItems.length > 0 && (
             <section>
               <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">

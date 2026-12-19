@@ -59,7 +59,6 @@ export default function HouseholdListsPage() {
         </p>
       </div>
 
-      {/* Форма створення списку (AC-03) */}
       <form
         onSubmit={handleCreate}
         className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -74,7 +73,7 @@ export default function HouseholdListsPage() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Наприклад: Тижнева закупка, Аптека..."
+              placeholder="Назва списку покупок"
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
             />
             {fieldError && <p className="mt-1 text-xs text-red-600">{fieldError}</p>}
@@ -133,7 +132,6 @@ export default function HouseholdListsPage() {
                 <ArrowRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-emerald-600" />
               </Link>
 
-              {/* Видалення списків доступне лише owner (AC-12) */}
               {isOwner && (
                 <button
                   type="button"

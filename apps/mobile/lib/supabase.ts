@@ -4,16 +4,11 @@ import { createClient } from '@supabase/supabase-js';
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const supabasePublishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
-export const isSupabaseConfigured = Boolean(
-  supabaseUrl &&
-    supabasePublishableKey &&
-    !supabaseUrl.includes('your-project-ref') &&
-    !supabasePublishableKey.includes('your_key_here')
-);
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);
 
 export const supabase = createClient(
-  supabaseUrl || 'https://placeholder.supabase.co',
-  supabasePublishableKey || 'placeholder-publishable-key',
+  supabaseUrl || 'http://127.0.0.1:54321',
+  supabasePublishableKey || 'unconfigured',
   {
     auth: {
       storage: AsyncStorage,

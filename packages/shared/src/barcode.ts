@@ -14,9 +14,6 @@ export interface RateLimiterOptions {
   maxRequestsPerMinute?: number;
 }
 
-/**
- * Обмеження частоти запитів до зовнішнього API штрихкодів на боці клієнта (AC-11)
- */
 export class BarcodeRateLimiter {
   private readonly minIntervalMs: number;
   private readonly maxRequestsPerMinute: number;
@@ -49,10 +46,6 @@ export class BarcodeRateLimiter {
 
 const defaultLimiter = new BarcodeRateLimiter();
 
-/**
- * Пошук назви продукту за штрихкодом у відкритій базі Open Food Facts (AC-06, AC-11, AC-13).
- * Результат є підказкою; якщо не знайдено — повертає found: false (форма відкривається порожньою).
- */
 export async function lookupBarcodeOpenFoodFacts(
   rawBarcode: string,
   options?: {

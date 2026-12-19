@@ -1,6 +1,3 @@
-// Supabase Edge Function: щоденна перевірка строків придатності та надсилання push (AC-02, AC-10)
-// Використовує SUPABASE_SERVICE_ROLE_KEY виключно на серверному боці.
-
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 
 interface ExpiringPantryRow {
@@ -43,7 +40,6 @@ Deno.serve(async (req) => {
     .toISOString()
     .slice(0, 10);
 
-  // 1. Знаходимо товари, строк яких спливає протягом найближчих 3 днів (AC-01)
   const { data: expiringItems, error: pantryError } = await supabase
     .from('pantry_items')
     .select('id, household_id, name, expires_on')
@@ -65,7 +61,6 @@ Deno.serve(async (req) => {
     });
   }
 
-  // Групуємо товари за household_id
   const byHousehold = new Map<string, ExpiringPantryRow[]>();
   for (const item of rows) {
     const list = byHousehold.get(item.household_id) ?? [];
@@ -75,7 +70,6 @@ Deno.serve(async (req) => {
 
   const householdIds = Array.from(byHousehold.keys());
 
-  // 2. Отримуємо учасників цих домогосподарств
   const { data: members, error: membersError } = await supabase
     .from('household_members')
     .select('household_id, user_id')
@@ -96,7 +90,6 @@ Deno.serve(async (req) => {
     });
   }
 
-  // 3. Отримуємо активні Expo push-токени
   const { data: tokens } = await supabase
     .from('push_tokens')
     .select('user_id, token')
@@ -133,7 +126,6 @@ Deno.serve(async (req) => {
     }
   }
 
-  // 4. Надсилаємо push через Expo Push API
   let sent = 0;
   if (messages.length > 0) {
     const expoHeaders: Record<string, string> = {

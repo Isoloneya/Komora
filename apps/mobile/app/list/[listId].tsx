@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Modal,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -9,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { quickAddListItemSchema, type ListItem } from '@komora/shared';
+import { expiresOnSchema, quickAddListItemSchema, type ListItem } from '@komora/shared';
 import { InStoreItemRow } from '../../components/InStoreItemRow';
 import { useMobileListItems } from '../../lib/hooks/useMobileListItems';
 import { useThemeColors } from '../../lib/theme';
@@ -17,10 +18,22 @@ import { useThemeColors } from '../../lib/theme';
 export default function InStoreListScreen() {
   const { listId } = useLocalSearchParams<{ listId: string }>();
   const colors = useThemeColors();
-  const { items, loading, error, pendingCount, reload, flushQueue, toggleItem, addQuickItem } =
-    useMobileListItems(listId ?? '');
+  const {
+    items,
+    loading,
+    error,
+    pendingCount,
+    reload,
+    flushQueue,
+    toggleItem,
+    addQuickItem,
+    moveToPantry,
+  } = useMobileListItems(listId ?? '');
 
   const [quickName, setQuickName] = useState('');
+  const [moveTarget, setMoveTarget] = useState<ListItem | null>(null);
+  const [moveExpiry, setMoveExpiry] = useState('');
+  const [moveError, setMoveError] = useState<string | null>(null);
 
   const { groupedActive, checkedItems } = useMemo(() => {
     const active = items.filter((i) => !i.checked);
@@ -45,6 +58,23 @@ export default function InStoreListScreen() {
     if (!parsed.success) return;
     const err = await addQuickItem(parsed.data.name);
     if (!err) setQuickName('');
+  };
+
+  const handleConfirmMove = async () => {
+    if (!moveTarget) return;
+    setMoveError(null);
+    const parsed = expiresOnSchema.safeParse(moveExpiry);
+    if (!parsed.success) {
+      setMoveError(parsed.error.issues[0]?.message ?? 'Некоректна дата');
+      return;
+    }
+    const err = await moveToPantry(moveTarget.id, parsed.data);
+    if (err) {
+      setMoveError(err);
+      return;
+    }
+    setMoveTarget(null);
+    setMoveExpiry('');
   };
 
   return (
@@ -110,11 +140,80 @@ export default function InStoreListScreen() {
               КУПЛЕНО ({checkedItems.length})
             </Text>
             {checkedItems.map((item) => (
-              <InStoreItemRow key={item.id} item={item} onToggle={toggleItem} />
+              <View key={item.id} style={styles.checkedGroup}>
+                <InStoreItemRow item={item} onToggle={toggleItem} />
+                <Pressable
+                  onPress={() => {
+                    setMoveTarget(item);
+                    setMoveExpiry('');
+                    setMoveError(null);
+                  }}
+                  style={[
+                    styles.moveBtn,
+                    { backgroundColor: colors.primarySoft, borderColor: colors.primary },
+                  ]}
+                >
+                  <Text
+                    allowFontScaling
+                    style={{ color: colors.primary, fontWeight: '700', fontSize: 14 }}
+                  >
+                    📦 Перенести в комору
+                  </Text>
+                </Pressable>
+              </View>
             ))}
           </View>
         )}
       </ScrollView>
+
+      <Modal visible={moveTarget !== null} transparent animationType="fade">
+        <View style={styles.modalBackdrop}>
+          <View
+            style={[
+              styles.modalCard,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <Text allowFontScaling style={[styles.modalTitle, { color: colors.text }]}>
+              Перенести в комору
+            </Text>
+            <Text allowFontScaling style={{ color: colors.textMuted, fontSize: 15 }}>
+              {moveTarget?.name}
+            </Text>
+            <TextInput
+              allowFontScaling
+              value={moveExpiry}
+              onChangeText={setMoveExpiry}
+              placeholder="Строк придатності (РРРР-ММ-ДД)"
+              placeholderTextColor={colors.textMuted}
+              style={[styles.modalInput, { color: colors.text, borderColor: colors.border }]}
+            />
+            {moveError && (
+              <Text allowFontScaling style={{ color: colors.danger, fontSize: 13 }}>
+                {moveError}
+              </Text>
+            )}
+            <View style={styles.modalActions}>
+              <Pressable
+                onPress={() => setMoveTarget(null)}
+                style={[styles.modalBtn, { borderColor: colors.border, borderWidth: 1 }]}
+              >
+                <Text allowFontScaling style={{ color: colors.text, fontWeight: '600' }}>
+                  Скасувати
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={handleConfirmMove}
+                style={[styles.modalBtn, { backgroundColor: colors.primary }]}
+              >
+                <Text allowFontScaling style={{ color: '#ffffff', fontWeight: '700' }}>
+                  Перенести
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -168,5 +267,51 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.8,
     marginBottom: 8,
+  },
+  checkedGroup: {
+    marginBottom: 8,
+  },
+  moveBtn: {
+    alignSelf: 'flex-end',
+    marginTop: -4,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.5)',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  modalCard: {
+    borderRadius: 20,
+    borderWidth: 1,
+    padding: 20,
+    gap: 12,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  modalInput: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    fontSize: 16,
+  },
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 10,
+    marginTop: 4,
+  },
+  modalBtn: {
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
   },
 });

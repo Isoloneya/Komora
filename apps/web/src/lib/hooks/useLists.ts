@@ -59,6 +59,27 @@ export function useLists(householdId: string) {
     [householdId]
   );
 
+  const renameList = useCallback(
+    async (listId: string, name: string): Promise<string | null> => {
+      const supabase = getSupabaseClient();
+      const { data, error: updateError } = await supabase
+        .from('lists')
+        .update({ name })
+        .eq('id', listId)
+        .select('*')
+        .single();
+
+      if (updateError) {
+        return mapSupabaseError(updateError);
+      }
+
+      const updated = data as ShoppingList;
+      setLists((prev) => prev.map((l) => (l.id === listId ? updated : l)));
+      return null;
+    },
+    []
+  );
+
   const deleteList = useCallback(async (listId: string): Promise<string | null> => {
     const supabase = getSupabaseClient();
     const { error: deleteError } = await supabase.from('lists').delete().eq('id', listId);
@@ -69,5 +90,5 @@ export function useLists(householdId: string) {
     return null;
   }, []);
 
-  return { lists, loading, error, reload: load, createList, deleteList };
+  return { lists, loading, error, reload: load, createList, renameList, deleteList };
 }

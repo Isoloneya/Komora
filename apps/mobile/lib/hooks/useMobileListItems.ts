@@ -163,6 +163,26 @@ export function useMobileListItems(listId: string) {
     [listId]
   );
 
+  const moveToPantry = useCallback(
+    async (itemId: string, expiresOn: string | null): Promise<string | null> => {
+      const { error: rpcError } = await supabase.rpc('move_to_pantry', {
+        item_id: itemId,
+        expires_on: expiresOn,
+      });
+
+      if (rpcError) {
+        const msg = mapSupabaseError(rpcError);
+        setError(msg);
+        await load();
+        return msg;
+      }
+
+      setItems((prev) => prev.filter((i) => i.id !== itemId));
+      return null;
+    },
+    [load]
+  );
+
   return {
     items,
     loading,
@@ -172,5 +192,6 @@ export function useMobileListItems(listId: string) {
     flushQueue,
     toggleItem,
     addQuickItem,
+    moveToPantry,
   };
 }

@@ -9,7 +9,7 @@ import {
 } from '@komora/shared';
 import { getSupabaseClient, isSupabaseConfigured } from '../supabase';
 
-interface AddItemInput {
+export interface ListItemPayload {
   name: string;
   quantity: number;
   unit: Unit;
@@ -17,6 +17,7 @@ interface AddItemInput {
 }
 
 export function useListItems(listId: string) {
+  const [listName, setListName] = useState<string>('');
   const [items, setItems] = useState<ListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -37,11 +38,18 @@ export function useListItems(listId: string) {
     setError(null);
     const supabase = getSupabaseClient();
 
-    const { data, error: queryError } = await supabase
-      .from('list_items')
-      .select('*')
-      .eq('list_id', listId)
-      .order('created_at', { ascending: true });
+    const [{ data: listData }, { data, error: queryError }] = await Promise.all([
+      supabase.from('lists').select('name').eq('id', listId).maybeSingle(),
+      supabase
+        .from('list_items')
+        .select('*')
+        .eq('list_id', listId)
+        .order('created_at', { ascending: true }),
+    ]);
+
+    if (listData?.name) {
+      setListName(listData.name as string);
+    }
 
     if (queryError) {
       setError(mapSupabaseError(queryError));
@@ -69,10 +77,14 @@ export function useListItems(listId: string) {
           .eq('id', id);
         if (err) throw err;
       } else if (mutation.type === 'add') {
-        const payload = mutation.payload as AddItemInput;
+        const payload = mutation.payload as ListItemPayload;
         const { error: err } = await supabase
           .from('list_items')
           .insert({ list_id: listId, ...payload });
+        if (err) throw err;
+      } else if (mutation.type === 'update') {
+        const { id, patch } = mutation.payload as { id: string; patch: Partial<ListItemPayload> };
+        const { error: err } = await supabase.from('list_items').update(patch).eq('id', id);
         if (err) throw err;
       }
     });
@@ -136,7 +148,7 @@ export function useListItems(listId: string) {
   }, [listId]);
 
   const addItem = useCallback(
-    async (input: AddItemInput): Promise<string | null> => {
+    async (input: ListItemPayload): Promise<string | null> => {
       setError(null);
 
       if (typeof navigator !== 'undefined' && !navigator.onLine && offlineQueue) {
@@ -174,6 +186,37 @@ export function useListItems(listId: string) {
       return null;
     },
     [listId, offlineQueue]
+  );
+
+  const updateItem = useCallback(
+    async (itemId: string, patch: Partial<ListItemPayload>): Promise<string | null> => {
+      setError(null);
+      const previous = items;
+      setItems((prev) => prev.map((i) => (i.id === itemId ? { ...i, ...patch } : i)));
+
+      if (typeof navigator !== 'undefined' && !navigator.onLine && offlineQueue) {
+        await offlineQueue.enqueue('update', { id: itemId, patch });
+        const queued = await offlineQueue.getAll();
+        setPendingOfflineCount(queued.length);
+        return null;
+      }
+
+      const supabase = getSupabaseClient();
+      const { error: updateError } = await supabase
+        .from('list_items')
+        .update(patch)
+        .eq('id', itemId);
+
+      if (updateError) {
+        setItems(previous);
+        const message = mapSupabaseError(updateError);
+        setError(message);
+        await load();
+        return message;
+      }
+      return null;
+    },
+    [items, offlineQueue, load]
   );
 
   const toggleItem = useCallback(
@@ -259,12 +302,14 @@ export function useListItems(listId: string) {
   );
 
   return {
+    listName,
     items,
     loading,
     error,
     pendingOfflineCount,
     reload: load,
     addItem,
+    updateItem,
     toggleItem,
     deleteItem,
     moveToPantry,

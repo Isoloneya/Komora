@@ -2,15 +2,21 @@ import { describe, expect, it } from 'vitest';
 import {
   barcodeSchema,
   expiresOnSchema,
+  householdSchema,
   listItemSchema,
+  listSchema,
+  loginSchema,
+  moveToPantrySchema,
   pantryItemSchema,
   quickAddListItemSchema,
+  registerSchema,
+  resetPasswordSchema,
 } from './schemas/index.js';
 import { BarcodeRateLimiter, lookupBarcodeOpenFoodFacts } from './barcode.js';
 import { OfflineMutationQueue, type QueueStorage } from './offlineQueue.js';
 import { mapSupabaseError } from './errors.js';
 
-describe('schemas validation (AC-05)', () => {
+describe('schemas validation', () => {
   it('validates list item name length, quantity precision, and unit', () => {
     expect(
       listItemSchema.safeParse({
@@ -61,6 +67,7 @@ describe('schemas validation (AC-05)', () => {
 
   it('validates expiry date >= 2000-01-01 and barcode 8 or 13 digits', () => {
     expect(expiresOnSchema.safeParse('1999-12-31').success).toBe(false);
+    expect(expiresOnSchema.safeParse('2024-02-31').success).toBe(false);
     expect(expiresOnSchema.safeParse('2026-12-31').success).toBe(true);
     expect(expiresOnSchema.parse('')).toBeNull();
 
@@ -80,9 +87,32 @@ describe('schemas validation (AC-05)', () => {
       }).success
     ).toBe(true);
   });
+
+  it('validates auth, household, list, and moveToPantry schemas', () => {
+    expect(householdSchema.safeParse({ name: 'Дім' }).success).toBe(true);
+    expect(listSchema.safeParse({ name: 'Закупка' }).success).toBe(true);
+    expect(loginSchema.safeParse({ email: 'user@komora.app', password: 'secret1' }).success).toBe(
+      true
+    );
+    expect(
+      registerSchema.safeParse({
+        fullName: 'Іван',
+        email: 'user@komora.app',
+        password: 'secret1',
+        confirmPassword: 'secret2',
+      }).success
+    ).toBe(false);
+    expect(resetPasswordSchema.safeParse({ email: 'user@komora.app' }).success).toBe(true);
+    expect(
+      moveToPantrySchema.safeParse({
+        item_id: '550e8400-e29b-41d4-a716-446655440000',
+        expires_on: '2026-12-30',
+      }).success
+    ).toBe(true);
+  });
 });
 
-describe('barcode lookup & rate limiting (AC-06, AC-11, AC-13)', () => {
+describe('barcode lookup & rate limiting', () => {
   it('enforces client-side rate limiting and returns product name', async () => {
     const limiter = new BarcodeRateLimiter({ minIntervalMs: 1000, maxRequestsPerMinute: 2 });
     const mockFetch: typeof fetch = async () =>
@@ -109,10 +139,23 @@ describe('barcode lookup & rate limiting (AC-06, AC-11, AC-13)', () => {
     });
     expect(tooFast.rateLimited).toBe(true);
   });
+
+  it('returns found: false when product is missing in Open Food Facts', async () => {
+    const limiter = new BarcodeRateLimiter({ minIntervalMs: 0, maxRequestsPerMinute: 10 });
+    const mockFetch: typeof fetch = async () =>
+      new Response(JSON.stringify({ status: 0 }), { status: 200 });
+
+    const res = await lookupBarcodeOpenFoodFacts('12345678', {
+      fetchImpl: mockFetch,
+      limiter,
+      now: 1000,
+    });
+    expect(res).toEqual({ barcode: '12345678', name: null, found: false });
+  });
 });
 
-describe('offline mutation queue & error mapping (AC-06, AC-13)', () => {
-  it('queues and flushes mutations in order', async () => {
+describe('offline mutation queue & error mapping', () => {
+  it('queues, pauses on failure, and flushes mutations in order', async () => {
     const store = new Map<string, string>();
     const storage: QueueStorage = {
       getItem: (k) => store.get(k) ?? null,
@@ -124,13 +167,19 @@ describe('offline mutation queue & error mapping (AC-06, AC-13)', () => {
     await queue.enqueue('toggle_item', { id: '1', checked: true });
     await queue.enqueue('toggle_item', { id: '2', checked: false });
 
+    const partial = await queue.flush(async (m) => {
+      if ((m.payload as { id: string }).id === '2') {
+        throw new Error('offline');
+      }
+    });
+    expect(partial).toEqual({ processed: 1, remaining: 1 });
+
     const executed: string[] = [];
-    const result = await queue.flush(async (m) => {
+    const recovered = await queue.flush(async (m) => {
       executed.push((m.payload as { id: string }).id);
     });
-
-    expect(result).toEqual({ processed: 2, remaining: 0 });
-    expect(executed).toEqual(['1', '2']);
+    expect(recovered).toEqual({ processed: 1, remaining: 0 });
+    expect(executed).toEqual(['2']);
   });
 
   it('maps Supabase errors to Ukrainian messages', () => {

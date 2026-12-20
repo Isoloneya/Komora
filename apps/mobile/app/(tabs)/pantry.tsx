@@ -1,7 +1,13 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { formatExpiryLabel, formatQuantity, getExpiryStatus } from '@komora/shared';
+import {
+  findExpiredItems,
+  findExpiringItems,
+  formatExpiryLabel,
+  formatQuantity,
+  getExpiryStatus,
+} from '@komora/shared';
 import { useHouseholdContext } from '../../lib/householdContext';
 import { useMobilePantry } from '../../lib/hooks/useMobilePantry';
 import { useThemeColors } from '../../lib/theme';
@@ -11,6 +17,14 @@ export default function PantryTabScreen() {
   const colors = useThemeColors();
   const { activeHousehold } = useHouseholdContext();
   const { items, loading, reload } = useMobilePantry(activeHousehold?.id ?? null);
+
+  const { expiredCount, expiringSoonCount } = useMemo(
+    () => ({
+      expiredCount: findExpiredItems(items).length,
+      expiringSoonCount: findExpiringItems(items).length,
+    }),
+    [items]
+  );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -22,6 +36,15 @@ export default function PantryTabScreen() {
           📷 Сканувати штрихкод у комору
         </Text>
       </Pressable>
+
+      {(expiredCount > 0 || expiringSoonCount > 0) && (
+        <View style={[styles.alertBanner, { backgroundColor: colors.warningSoft, borderColor: colors.warning }]}>
+          <Text allowFontScaling style={{ color: colors.warning, fontWeight: '700', fontSize: 14 }}>
+            {expiredCount > 0 ? `Прострочено: ${expiredCount}. ` : ''}
+            {expiringSoonCount > 0 ? `Спливає протягом 3 днів: ${expiringSoonCount}.` : ''}
+          </Text>
+        </View>
+      )}
 
       <FlatList
         data={items}
@@ -79,12 +102,18 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     paddingVertical: 16,
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   scanButtonText: {
     color: '#ffffff',
     fontSize: 17,
     fontWeight: '700',
+  },
+  alertBanner: {
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 12,
+    marginBottom: 12,
   },
   card: {
     borderRadius: 16,
